@@ -1,0 +1,202 @@
+{
+  "source": "mbgwo_ids.ipynb · saved cell outputs",
+  "notebookSha256": "e288a6092cdcda868c2c88a60dc02dd2e9d9a307ac38cf236c9d0157b40900ae",
+  "target": "Label",
+  "task": "binary",
+  "dataset": {
+    "name": "NF-ToN-IoT-v2",
+    "rows": 13135881,
+    "columns": 43,
+    "sampled": 150000,
+    "benign": 41174,
+    "attack": 108826,
+    "train": 120000,
+    "test": 30000,
+    "missingRowsDropped": 0
+  },
+  "features": [
+    "PROTOCOL",
+    "L7_PROTO",
+    "IN_BYTES",
+    "IN_PKTS",
+    "OUT_BYTES",
+    "OUT_PKTS",
+    "TCP_FLAGS",
+    "CLIENT_TCP_FLAGS",
+    "SERVER_TCP_FLAGS",
+    "FLOW_DURATION_MILLISECONDS",
+    "DURATION_IN",
+    "DURATION_OUT",
+    "MIN_TTL",
+    "MAX_TTL",
+    "LONGEST_FLOW_PKT",
+    "SHORTEST_FLOW_PKT",
+    "MIN_IP_PKT_LEN",
+    "MAX_IP_PKT_LEN",
+    "SRC_TO_DST_SECOND_BYTES",
+    "DST_TO_SRC_SECOND_BYTES",
+    "RETRANSMITTED_IN_BYTES",
+    "RETRANSMITTED_IN_PKTS",
+    "RETRANSMITTED_OUT_BYTES",
+    "RETRANSMITTED_OUT_PKTS",
+    "SRC_TO_DST_AVG_THROUGHPUT",
+    "DST_TO_SRC_AVG_THROUGHPUT",
+    "NUM_PKTS_UP_TO_128_BYTES",
+    "NUM_PKTS_128_TO_256_BYTES",
+    "NUM_PKTS_256_TO_512_BYTES",
+    "NUM_PKTS_512_TO_1024_BYTES",
+    "NUM_PKTS_1024_TO_1514_BYTES",
+    "TCP_WIN_MAX_IN",
+    "TCP_WIN_MAX_OUT",
+    "ICMP_TYPE",
+    "ICMP_IPV4_TYPE",
+    "DNS_QUERY_ID",
+    "DNS_QUERY_TYPE",
+    "DNS_TTL_ANSWER",
+    "FTP_COMMAND_RET_CODE"
+  ],
+  "selected": [
+    "L7_PROTO",
+    "SERVER_TCP_FLAGS",
+    "DURATION_OUT",
+    "MIN_TTL",
+    "LONGEST_FLOW_PKT",
+    "MIN_IP_PKT_LEN",
+    "SRC_TO_DST_SECOND_BYTES",
+    "DST_TO_SRC_SECOND_BYTES",
+    "RETRANSMITTED_IN_BYTES",
+    "RETRANSMITTED_IN_PKTS",
+    "RETRANSMITTED_OUT_BYTES",
+    "DST_TO_SRC_AVG_THROUGHPUT",
+    "NUM_PKTS_UP_TO_128_BYTES",
+    "NUM_PKTS_128_TO_256_BYTES",
+    "NUM_PKTS_256_TO_512_BYTES",
+    "NUM_PKTS_1024_TO_1514_BYTES",
+    "TCP_WIN_MAX_IN",
+    "FTP_COMMAND_RET_CODE"
+  ],
+  "convergence": [
+    {
+      "iteration": 1,
+      "fitness": 0.02991,
+      "selected": 18
+    },
+    {
+      "iteration": 2,
+      "fitness": 0.02991,
+      "selected": 15
+    },
+    {
+      "iteration": 3,
+      "fitness": 0.02991,
+      "selected": 21
+    },
+    {
+      "iteration": 4,
+      "fitness": 0.0219,
+      "selected": 15
+    },
+    {
+      "iteration": 5,
+      "fitness": 0.0219,
+      "selected": 13
+    },
+    {
+      "iteration": 6,
+      "fitness": 0.0219,
+      "selected": 22
+    },
+    {
+      "iteration": 7,
+      "fitness": 0.0219,
+      "selected": 16
+    },
+    {
+      "iteration": 8,
+      "fitness": 0.0219,
+      "selected": 24
+    },
+    {
+      "iteration": 9,
+      "fitness": 0.0219,
+      "selected": 18
+    },
+    {
+      "iteration": 10,
+      "fitness": 0.0219,
+      "selected": 20
+    },
+    {
+      "iteration": 11,
+      "fitness": 0.0219,
+      "selected": 26
+    },
+    {
+      "iteration": 12,
+      "fitness": 0.0219,
+      "selected": 19
+    },
+    {
+      "iteration": 13,
+      "fitness": 0.0219,
+      "selected": 20
+    },
+    {
+      "iteration": 14,
+      "fitness": 0.0219,
+      "selected": 21
+    },
+    {
+      "iteration": 15,
+      "fitness": 0.0219,
+      "selected": 18
+    }
+  ],
+  "models": [
+    {
+      "name": "SVM (RBF)",
+      "accuracy": 0.912,
+      "precision": 0.9108,
+      "recall": 0.912,
+      "f1": 0.9108,
+      "trainingSeconds": 410.7
+    },
+    {
+      "name": "Random Forest",
+      "accuracy": 0.9792,
+      "precision": 0.9795,
+      "recall": 0.9792,
+      "f1": 0.9793,
+      "trainingSeconds": 0.8
+    }
+  ],
+  "plots": [
+    {
+      "id": "svm-confusion",
+      "cell": 19,
+      "url": "/artifacts/svm-confusion.png"
+    },
+    {
+      "id": "rf-confusion",
+      "cell": 23,
+      "url": "/artifacts/rf-confusion.png"
+    },
+    {
+      "id": "feature-importance",
+      "cell": 24,
+      "url": "/artifacts/feature-importance.png"
+    }
+  ],
+  "parameters": {
+    "wolves": 10,
+    "iterations": 15,
+    "penalty": 0.01,
+    "seed": 42
+  },
+  "selectionSeconds": 36.9,
+  "dropped": [
+    "Attack",
+    "L4_SRC_PORT",
+    "L4_DST_PORT"
+  ]
+}

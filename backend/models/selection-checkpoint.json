@@ -1,0 +1,39 @@
+{
+  "sampleSha256": "312b49fccf1b7149030900c4ebc674a912fa1a0b6da59aa6c9efc11950e7f122",
+  "sourceNotebookSha256": "e288a6092cdcda868c2c88a60dc02dd2e9d9a307ac38cf236c9d0157b40900ae",
+  "selectedFeatures": [
+    "L7_PROTO",
+    "IN_BYTES",
+    "OUT_BYTES",
+    "OUT_PKTS",
+    "CLIENT_TCP_FLAGS",
+    "SERVER_TCP_FLAGS",
+    "FLOW_DURATION_MILLISECONDS",
+    "MAX_IP_PKT_LEN",
+    "DST_TO_SRC_SECOND_BYTES",
+    "RETRANSMITTED_OUT_BYTES",
+    "RETRANSMITTED_OUT_PKTS",
+    "DST_TO_SRC_AVG_THROUGHPUT",
+    "TCP_WIN_MAX_IN",
+    "ICMP_TYPE",
+    "DNS_QUERY_TYPE"
+  ],
+  "convergence": [
+    0.02736,
+    0.02064,
+    0.02064,
+    0.01961,
+    0.01961,
+    0.01961,
+    0.01961,
+    0.0173,
+    0.0173,
+    0.0173,
+    0.0173,
+    0.0173,
+    0.0173,
+    0.0173,
+    0.0173
+  ],
+  "source": "Recovered from the completed original 15-iteration MBGWO console output after Windows cp1252 metric-printing failure. Feature mask is exact; convergence is logged to five decimals. MBGWO runtime was 646.1 seconds."
+}

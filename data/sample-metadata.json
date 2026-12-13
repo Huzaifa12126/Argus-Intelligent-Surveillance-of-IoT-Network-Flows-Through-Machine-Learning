@@ -1,0 +1,62 @@
+{
+  "dataset": "NF-ToN-IoT-v2",
+  "source": "https://huggingface.co/datasets/Nora9029/NF-ToN-IoT-v2/resolve/main/NF-ToN-IoT-v2-train.csv",
+  "mirror": "https://huggingface.co/datasets/Nora9029/NF-ToN-IoT-v2",
+  "originalProjectSource": "https://www.kaggle.com/datasets/dhoogla/nftoniotv2",
+  "method": "First 150,000 valid rows streamed from the public mirror train CSV, then pipeline-equivalent shuffle and stratified 80/20 split with seed 42. Full dataset not downloaded.",
+  "rows": 150000,
+  "trainRows": 120000,
+  "testRows": 30000,
+  "columns": 45,
+  "transferredBytes": 23543808,
+  "skippedInvalidRows": 0,
+  "etag": "\"b60b791984b214307915b692ab1da109ef6adc3ead31e75155dad3e0a788f06f\"",
+  "classCounts": {
+    "scanning": 33425,
+    "Benign": 54337,
+    "ddos": 17806,
+    "password": 10105,
+    "xss": 21819,
+    "dos": 6313,
+    "injection": 5933,
+    "ransomware": 31,
+    "backdoor": 163,
+    "mitm": 68
+  },
+  "labelCounts": {
+    "1": 95663,
+    "0": 54337
+  },
+  "trainLabelCounts": {
+    "1": 76530,
+    "0": 43470
+  },
+  "testLabelCounts": {
+    "1": 19133,
+    "0": 10867
+  },
+  "files": {
+    "combined": {
+      "name": "NF-ToN-IoT-v2.csv",
+      "bytes": 23690327,
+      "sha256": "312b49fccf1b7149030900c4ebc674a912fa1a0b6da59aa6c9efc11950e7f122"
+    },
+    "train": {
+      "name": "train.csv",
+      "bytes": 18953350,
+      "sha256": "ed8ee54c1781fc4457fd091179db6c01cabec4edc786beba7c29c6ecdc03b9dc"
+    },
+    "test": {
+      "name": "test.csv",
+      "bytes": 4737718,
+      "sha256": "6ce8c40ef6547f972643bc9991e4edbde5128214f4e334e47c285551681f3be7"
+    }
+  },
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0"
+  },
+  "downloadedAtUtc": "2026-12-13T10:22:08.984284+00:00",
+  "notes": "New real sample from a public mirror, not the historical notebook sample or a globally random sample of the entire dataset. Raw mirror includes IPv4 columns. Historical dashboard scores have not been recomputed. Train/test files contain raw features and both labels; no synthetic records."
+}

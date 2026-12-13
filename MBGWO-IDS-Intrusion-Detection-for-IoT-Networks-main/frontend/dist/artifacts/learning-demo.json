@@ -1,0 +1,2389 @@
+{
+  "model": {
+    "id": "ad9fe83714bf9bd3",
+    "name": "MBGWO + Random Forest",
+    "task": "binary",
+    "classes": [
+      "Benign",
+      "Attack"
+    ],
+    "trainedAtUtc": "2026-12-13T10:48:52.928518+00:00",
+    "trainRows": 120000,
+    "testRows": 30000,
+    "features": [
+      "PROTOCOL",
+      "L7_PROTO",
+      "IN_BYTES",
+      "IN_PKTS",
+      "OUT_BYTES",
+      "OUT_PKTS",
+      "TCP_FLAGS",
+      "CLIENT_TCP_FLAGS",
+      "SERVER_TCP_FLAGS",
+      "FLOW_DURATION_MILLISECONDS",
+      "DURATION_IN",
+      "DURATION_OUT",
+      "MIN_TTL",
+      "MAX_TTL",
+      "LONGEST_FLOW_PKT",
+      "SHORTEST_FLOW_PKT",
+      "MIN_IP_PKT_LEN",
+      "MAX_IP_PKT_LEN",
+      "SRC_TO_DST_SECOND_BYTES",
+      "DST_TO_SRC_SECOND_BYTES",
+      "RETRANSMITTED_IN_BYTES",
+      "RETRANSMITTED_IN_PKTS",
+      "RETRANSMITTED_OUT_BYTES",
+      "RETRANSMITTED_OUT_PKTS",
+      "SRC_TO_DST_AVG_THROUGHPUT",
+      "DST_TO_SRC_AVG_THROUGHPUT",
+      "NUM_PKTS_UP_TO_128_BYTES",
+      "NUM_PKTS_128_TO_256_BYTES",
+      "NUM_PKTS_256_TO_512_BYTES",
+      "NUM_PKTS_512_TO_1024_BYTES",
+      "NUM_PKTS_1024_TO_1514_BYTES",
+      "TCP_WIN_MAX_IN",
+      "TCP_WIN_MAX_OUT",
+      "ICMP_TYPE",
+      "ICMP_IPV4_TYPE",
+      "DNS_QUERY_ID",
+      "DNS_QUERY_TYPE",
+      "DNS_TTL_ANSWER",
+      "FTP_COMMAND_RET_CODE"
+    ],
+    "selectedFeatures": [
+      "L7_PROTO",
+      "IN_BYTES",
+      "OUT_BYTES",
+      "OUT_PKTS",
+      "CLIENT_TCP_FLAGS",
+      "SERVER_TCP_FLAGS",
+      "FLOW_DURATION_MILLISECONDS",
+      "MAX_IP_PKT_LEN",
+      "DST_TO_SRC_SECOND_BYTES",
+      "RETRANSMITTED_OUT_BYTES",
+      "RETRANSMITTED_OUT_PKTS",
+      "DST_TO_SRC_AVG_THROUGHPUT",
+      "TCP_WIN_MAX_IN",
+      "ICMP_TYPE",
+      "DNS_QUERY_TYPE"
+    ],
+    "metrics": {
+      "accuracy": 0.9930333333333333,
+      "precision": 0.9930354607107474,
+      "recall": 0.9930333333333333,
+      "f1": 0.9930283679079842
+    },
+    "confusionMatrix": [
+      [
+        10727,
+        140
+      ],
+      [
+        69,
+        19064
+      ]
+    ],
+    "convergence": [
+      0.02736,
+      0.02064,
+      0.02064,
+      0.01961,
+      0.01961,
+      0.01961,
+      0.01961,
+      0.0173,
+      0.0173,
+      0.0173,
+      0.0173,
+      0.0173,
+      0.0173,
+      0.0173,
+      0.0173
+    ],
+    "sourceNotebookSha256": "e288a6092cdcda868c2c88a60dc02dd2e9d9a307ac38cf236c9d0157b40900ae",
+    "sampleSha256": "312b49fccf1b7149030900c4ebc674a912fa1a0b6da59aa6c9efc11950e7f122",
+    "versions": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.10.0",
+      "shap": "0.54.1"
+    },
+    "exportRunSeconds": 10.41,
+    "backgroundRows": null,
+    "baselineSource": "training-path counts recorded in the forest",
+    "selectionProvenance": "Recovered from the completed original 15-iteration MBGWO console output after Windows cp1252 metric-printing failure. Feature mask is exact; convergence is logged to five decimals. MBGWO runtime was 646.1 seconds.",
+    "explanation": {
+      "method": "Tree SHAP",
+      "modelOutput": "probability (Random Forest raw leaf output)",
+      "featurePerturbation": "tree_path_dependent",
+      "explainedClass": "Attack"
+    },
+    "limitations": [
+      "Binary model: attack subtype is not predicted.",
+      "Original notebook fits MinMaxScaler before splitting; this adapter preserves that behavior.",
+      "Probabilities are not calibrated confidence guarantees.",
+      "Correlated features can share attribution; SHAP is not causal proof.",
+      "Demo gallery intentionally includes errors and uncertainty; it is not representative of the test set."
+    ],
+    "source": "Original notebook preprocessing, MBGWO and RF branch executed unchanged on the new 150,000-row local sample. SVM branch is not retrained by this explanation adapter."
+  },
+  "examples": [
+    {
+      "id": "test-2",
+      "testRow": 2,
+      "truth": "Benign",
+      "trueAttackType": "Benign",
+      "record": {
+        "PROTOCOL": 6.0,
+        "L7_PROTO": 0.0,
+        "IN_BYTES": 44.0,
+        "IN_PKTS": 1.0,
+        "OUT_BYTES": 0.0,
+        "OUT_PKTS": 0.0,
+        "TCP_FLAGS": 2.0,
+        "CLIENT_TCP_FLAGS": 2.0,
+        "SERVER_TCP_FLAGS": 0.0,
+        "FLOW_DURATION_MILLISECONDS": 0.0,
+        "DURATION_IN": 0.0,
+        "DURATION_OUT": 0.0,
+        "MIN_TTL": 0.0,
+        "MAX_TTL": 0.0,
+        "LONGEST_FLOW_PKT": 44.0,
+        "SHORTEST_FLOW_PKT": 44.0,
+        "MIN_IP_PKT_LEN": 0.0,
+        "MAX_IP_PKT_LEN": 44.0,
+        "SRC_TO_DST_SECOND_BYTES": 44.0,
+        "DST_TO_SRC_SECOND_BYTES": 0.0,
+        "RETRANSMITTED_IN_BYTES": 0.0,
+        "RETRANSMITTED_IN_PKTS": 0.0,
+        "RETRANSMITTED_OUT_BYTES": 0.0,
+        "RETRANSMITTED_OUT_PKTS": 0.0,
+        "SRC_TO_DST_AVG_THROUGHPUT": 352000.0,
+        "DST_TO_SRC_AVG_THROUGHPUT": 0.0,
+        "NUM_PKTS_UP_TO_128_BYTES": 1.0,
+        "NUM_PKTS_128_TO_256_BYTES": 0.0,
+        "NUM_PKTS_256_TO_512_BYTES": 0.0,
+        "NUM_PKTS_512_TO_1024_BYTES": 0.0,
+        "NUM_PKTS_1024_TO_1514_BYTES": 0.0,
+        "TCP_WIN_MAX_IN": 1024.0,
+        "TCP_WIN_MAX_OUT": 0.0,
+        "ICMP_TYPE": 0.0,
+        "ICMP_IPV4_TYPE": 0.0,
+        "DNS_QUERY_ID": 0.0,
+        "DNS_QUERY_TYPE": 0.0,
+        "DNS_TTL_ANSWER": 0.0,
+        "FTP_COMMAND_RET_CODE": 0.0
+      },
+      "explanation": {
+        "row": 1,
+        "label": 0,
+        "prediction": "Benign",
+        "attackProbability": 0.0,
+        "confidence": 1.0,
+        "outsideObservedRange": [],
+        "explainedClass": "Attack",
+        "method": "SHAP TreeExplainer",
+        "outputSpace": "probability",
+        "baseValue": 0.6377055833333333,
+        "sumContributions": -0.6377055833333359,
+        "reconstructedProbability": -2.6645352591003757e-15,
+        "additivityError": 2.6645352591003757e-15,
+        "backgroundRows": null,
+        "baselineSource": "training-path counts recorded in the forest",
+        "contributions": [
+          {
+            "feature": "MAX_IP_PKT_LEN",
+            "value": 44.0,
+            "scaledValue": 0.0003114052160373686,
+            "shapValue": -0.13559330775692022,
+            "percentagePoints": -13.559330775692022,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "TCP_WIN_MAX_IN",
+            "value": 1024.0,
+            "scaledValue": 0.015625238422217136,
+            "shapValue": -0.12144287138707895,
+            "percentagePoints": -12.144287138707895,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "IN_BYTES",
+            "value": 44.0,
+            "scaledValue": 1.5462749849044902e-05,
+            "shapValue": -0.11941560674803714,
+            "percentagePoints": -11.941560674803714,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "L7_PROTO",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.09593739524073241,
+            "percentagePoints": -9.593739524073241,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "DST_TO_SRC_AVG_THROUGHPUT",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.042463343357740886,
+            "percentagePoints": -4.246334335774089,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "OUT_BYTES",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.04245712861293893,
+            "percentagePoints": -4.245712861293893,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "SERVER_TCP_FLAGS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.021990150027584393,
+            "percentagePoints": -2.1990150027584394,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "OUT_PKTS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.01952248336125315,
+            "percentagePoints": -1.952248336125315,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "CLIENT_TCP_FLAGS",
+            "value": 2.0,
+            "scaledValue": 0.009009009009009009,
+            "shapValue": -0.018652627101450336,
+            "percentagePoints": -1.8652627101450336,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "DNS_QUERY_TYPE",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.012059070731070869,
+            "percentagePoints": -1.205907073107087,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "FLOW_DURATION_MILLISECONDS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.007830230658316534,
+            "percentagePoints": -0.7830230658316534,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "ICMP_TYPE",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": 0.0003683397870570351,
+            "percentagePoints": 0.036833978705703506,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "RETRANSMITTED_OUT_PKTS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.0003597011925228043,
+            "percentagePoints": -0.035970119252280434,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "RETRANSMITTED_OUT_BYTES",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.0003501783148061954,
+            "percentagePoints": -0.03501783148061954,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "DST_TO_SRC_SECOND_BYTES",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": 1.7137005979356937e-07,
+            "percentagePoints": 1.7137005979356938e-05,
+            "direction": "toward_attack"
+          }
+        ],
+        "selectedFeatureCount": 15,
+        "note": "Contributions explain this model's attack probability relative to a baseline derived from training-path counts recorded in the forest. They are associations, not proof that a feature caused an attack. Confidence is an uncalibrated Random Forest probability."
+      }
+    },
+    {
+      "id": "test-5",
+      "testRow": 5,
+      "truth": "Benign",
+      "trueAttackType": "Benign",
+      "record": {
+        "PROTOCOL": 6.0,
+        "L7_PROTO": 0.0,
+        "IN_BYTES": 44.0,
+        "IN_PKTS": 1.0,
+        "OUT_BYTES": 0.0,
+        "OUT_PKTS": 0.0,
+        "TCP_FLAGS": 2.0,
+        "CLIENT_TCP_FLAGS": 2.0,
+        "SERVER_TCP_FLAGS": 0.0,
+        "FLOW_DURATION_MILLISECONDS": 0.0,
+        "DURATION_IN": 0.0,
+        "DURATION_OUT": 0.0,
+        "MIN_TTL": 0.0,
+        "MAX_TTL": 0.0,
+        "LONGEST_FLOW_PKT": 44.0,
+        "SHORTEST_FLOW_PKT": 44.0,
+        "MIN_IP_PKT_LEN": 0.0,
+        "MAX_IP_PKT_LEN": 44.0,
+        "SRC_TO_DST_SECOND_BYTES": 44.0,
+        "DST_TO_SRC_SECOND_BYTES": 0.0,
+        "RETRANSMITTED_IN_BYTES": 0.0,
+        "RETRANSMITTED_IN_PKTS": 0.0,
+        "RETRANSMITTED_OUT_BYTES": 0.0,
+        "RETRANSMITTED_OUT_PKTS": 0.0,
+        "SRC_TO_DST_AVG_THROUGHPUT": 352000.0,
+        "DST_TO_SRC_AVG_THROUGHPUT": 0.0,
+        "NUM_PKTS_UP_TO_128_BYTES": 1.0,
+        "NUM_PKTS_128_TO_256_BYTES": 0.0,
+        "NUM_PKTS_256_TO_512_BYTES": 0.0,
+        "NUM_PKTS_512_TO_1024_BYTES": 0.0,
+        "NUM_PKTS_1024_TO_1514_BYTES": 0.0,
+        "TCP_WIN_MAX_IN": 1024.0,
+        "TCP_WIN_MAX_OUT": 0.0,
+        "ICMP_TYPE": 0.0,
+        "ICMP_IPV4_TYPE": 0.0,
+        "DNS_QUERY_ID": 0.0,
+        "DNS_QUERY_TYPE": 0.0,
+        "DNS_TTL_ANSWER": 0.0,
+        "FTP_COMMAND_RET_CODE": 0.0
+      },
+      "explanation": {
+        "row": 1,
+        "label": 0,
+        "prediction": "Benign",
+        "attackProbability": 0.0,
+        "confidence": 1.0,
+        "outsideObservedRange": [],
+        "explainedClass": "Attack",
+        "method": "SHAP TreeExplainer",
+        "outputSpace": "probability",
+        "baseValue": 0.6377055833333333,
+        "sumContributions": -0.6377055833333359,
+        "reconstructedProbability": -2.6645352591003757e-15,
+        "additivityError": 2.6645352591003757e-15,
+        "backgroundRows": null,
+        "baselineSource": "training-path counts recorded in the forest",
+        "contributions": [
+          {
+            "feature": "MAX_IP_PKT_LEN",
+            "value": 44.0,
+            "scaledValue": 0.0003114052160373686,
+            "shapValue": -0.13559330775692022,
+            "percentagePoints": -13.559330775692022,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "TCP_WIN_MAX_IN",
+            "value": 1024.0,
+            "scaledValue": 0.015625238422217136,
+            "shapValue": -0.12144287138707895,
+            "percentagePoints": -12.144287138707895,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "IN_BYTES",
+            "value": 44.0,
+            "scaledValue": 1.5462749849044902e-05,
+            "shapValue": -0.11941560674803714,
+            "percentagePoints": -11.941560674803714,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "L7_PROTO",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.09593739524073241,
+            "percentagePoints": -9.593739524073241,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "DST_TO_SRC_AVG_THROUGHPUT",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.042463343357740886,
+            "percentagePoints": -4.246334335774089,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "OUT_BYTES",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.04245712861293893,
+            "percentagePoints": -4.245712861293893,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "SERVER_TCP_FLAGS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.021990150027584393,
+            "percentagePoints": -2.1990150027584394,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "OUT_PKTS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.01952248336125315,
+            "percentagePoints": -1.952248336125315,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "CLIENT_TCP_FLAGS",
+            "value": 2.0,
+            "scaledValue": 0.009009009009009009,
+            "shapValue": -0.018652627101450336,
+            "percentagePoints": -1.8652627101450336,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "DNS_QUERY_TYPE",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.012059070731070869,
+            "percentagePoints": -1.205907073107087,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "FLOW_DURATION_MILLISECONDS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.007830230658316534,
+            "percentagePoints": -0.7830230658316534,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "ICMP_TYPE",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": 0.0003683397870570351,
+            "percentagePoints": 0.036833978705703506,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "RETRANSMITTED_OUT_PKTS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.0003597011925228043,
+            "percentagePoints": -0.035970119252280434,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "RETRANSMITTED_OUT_BYTES",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.0003501783148061954,
+            "percentagePoints": -0.03501783148061954,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "DST_TO_SRC_SECOND_BYTES",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": 1.7137005979356937e-07,
+            "percentagePoints": 1.7137005979356938e-05,
+            "direction": "toward_attack"
+          }
+        ],
+        "selectedFeatureCount": 15,
+        "note": "Contributions explain this model's attack probability relative to a baseline derived from training-path counts recorded in the forest. They are associations, not proof that a feature caused an attack. Confidence is an uncalibrated Random Forest probability."
+      }
+    },
+    {
+      "id": "test-118",
+      "testRow": 118,
+      "truth": "Benign",
+      "trueAttackType": "Benign",
+      "record": {
+        "PROTOCOL": 6.0,
+        "L7_PROTO": 0.0,
+        "IN_BYTES": 737.0,
+        "IN_PKTS": 5.0,
+        "OUT_BYTES": 92.0,
+        "OUT_PKTS": 2.0,
+        "TCP_FLAGS": 31.0,
+        "CLIENT_TCP_FLAGS": 30.0,
+        "SERVER_TCP_FLAGS": 19.0,
+        "FLOW_DURATION_MILLISECONDS": 0.0,
+        "DURATION_IN": 0.0,
+        "DURATION_OUT": 0.0,
+        "MIN_TTL": 64.0,
+        "MAX_TTL": 64.0,
+        "LONGEST_FLOW_PKT": 557.0,
+        "SHORTEST_FLOW_PKT": 40.0,
+        "MIN_IP_PKT_LEN": 40.0,
+        "MAX_IP_PKT_LEN": 557.0,
+        "SRC_TO_DST_SECOND_BYTES": 737.0,
+        "DST_TO_SRC_SECOND_BYTES": 92.0,
+        "RETRANSMITTED_IN_BYTES": 0.0,
+        "RETRANSMITTED_IN_PKTS": 0.0,
+        "RETRANSMITTED_OUT_BYTES": 0.0,
+        "RETRANSMITTED_OUT_PKTS": 0.0,
+        "SRC_TO_DST_AVG_THROUGHPUT": 5896000.0,
+        "DST_TO_SRC_AVG_THROUGHPUT": 736000.0,
+        "NUM_PKTS_UP_TO_128_BYTES": 6.0,
+        "NUM_PKTS_128_TO_256_BYTES": 0.0,
+        "NUM_PKTS_256_TO_512_BYTES": 0.0,
+        "NUM_PKTS_512_TO_1024_BYTES": 1.0,
+        "NUM_PKTS_1024_TO_1514_BYTES": 0.0,
+        "TCP_WIN_MAX_IN": 29200.0,
+        "TCP_WIN_MAX_OUT": 65535.0,
+        "ICMP_TYPE": 0.0,
+        "ICMP_IPV4_TYPE": 0.0,
+        "DNS_QUERY_ID": 0.0,
+        "DNS_QUERY_TYPE": 0.0,
+        "DNS_TTL_ANSWER": 0.0,
+        "FTP_COMMAND_RET_CODE": 0.0
+      },
+      "explanation": {
+        "row": 1,
+        "label": 1,
+        "prediction": "Attack",
+        "attackProbability": 0.523452380952381,
+        "confidence": 0.523452380952381,
+        "outsideObservedRange": [],
+        "explainedClass": "Attack",
+        "method": "SHAP TreeExplainer",
+        "outputSpace": "probability",
+        "baseValue": 0.6377055833333333,
+        "sumContributions": -0.11425320238095114,
+        "reconstructedProbability": 0.5234523809523821,
+        "additivityError": 1.1102230246251565e-15,
+        "backgroundRows": null,
+        "baselineSource": "training-path counts recorded in the forest",
+        "contributions": [
+          {
+            "feature": "CLIENT_TCP_FLAGS",
+            "value": 30.0,
+            "scaledValue": 0.13513513513513514,
+            "shapValue": -0.13743674587953664,
+            "percentagePoints": -13.743674587953663,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "L7_PROTO",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.05319110772790397,
+            "percentagePoints": -5.319110772790396,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "TCP_WIN_MAX_IN",
+            "value": 29200.0,
+            "scaledValue": 0.44556343938353554,
+            "shapValue": 0.049134503707333674,
+            "percentagePoints": 4.913450370733368,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "DST_TO_SRC_AVG_THROUGHPUT",
+            "value": 736000.0,
+            "scaledValue": 0.000172269453513058,
+            "shapValue": 0.03463442451172563,
+            "percentagePoints": 3.463442451172563,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "MAX_IP_PKT_LEN",
+            "value": 557.0,
+            "scaledValue": 0.0102958349552355,
+            "shapValue": 0.01191268532987488,
+            "percentagePoints": 1.191268532987488,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "OUT_BYTES",
+            "value": 92.0,
+            "scaledValue": 2.8822443410108594e-05,
+            "shapValue": -0.007974583700122462,
+            "percentagePoints": -0.7974583700122462,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "FLOW_DURATION_MILLISECONDS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.007836965149220472,
+            "percentagePoints": -0.7836965149220473,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "OUT_PKTS",
+            "value": 2.0,
+            "scaledValue": 0.0001889823301521308,
+            "shapValue": -0.005838852848038064,
+            "percentagePoints": -0.5838852848038064,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "IN_BYTES",
+            "value": 737.0,
+            "scaledValue": 0.00028335489098374787,
+            "shapValue": 0.0033436768448489064,
+            "percentagePoints": 0.3343676844848906,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "RETRANSMITTED_OUT_PKTS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.002965147318518353,
+            "percentagePoints": -0.2965147318518353,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "DNS_QUERY_TYPE",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": 0.0017784073305151618,
+            "percentagePoints": 0.17784073305151618,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "RETRANSMITTED_OUT_BYTES",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.0014170744964958238,
+            "percentagePoints": -0.14170744964958237,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "SERVER_TCP_FLAGS",
+            "value": 19.0,
+            "scaledValue": 0.08520179372197309,
+            "shapValue": 0.001382312076843617,
+            "percentagePoints": 0.1382312076843617,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "ICMP_TYPE",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": 0.00021955088494403298,
+            "percentagePoints": 0.021955088494403297,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "DST_TO_SRC_SECOND_BYTES",
+            "value": 92.0,
+            "scaledValue": 2.2993095166577098e-122,
+            "shapValue": 1.714052798720221e-06,
+            "percentagePoints": 0.0001714052798720221,
+            "direction": "toward_attack"
+          }
+        ],
+        "selectedFeatureCount": 15,
+        "note": "Contributions explain this model's attack probability relative to a baseline derived from training-path counts recorded in the forest. They are associations, not proof that a feature caused an attack. Confidence is an uncalibrated Random Forest probability."
+      }
+    },
+    {
+      "id": "test-697",
+      "testRow": 697,
+      "truth": "Benign",
+      "trueAttackType": "Benign",
+      "record": {
+        "PROTOCOL": 6.0,
+        "L7_PROTO": 1.0,
+        "IN_BYTES": 121.0,
+        "IN_PKTS": 3.0,
+        "OUT_BYTES": 158.0,
+        "OUT_PKTS": 2.0,
+        "TCP_FLAGS": 24.0,
+        "CLIENT_TCP_FLAGS": 24.0,
+        "SERVER_TCP_FLAGS": 24.0,
+        "FLOW_DURATION_MILLISECONDS": 0.0,
+        "DURATION_IN": 0.0,
+        "DURATION_OUT": 0.0,
+        "MIN_TTL": 64.0,
+        "MAX_TTL": 64.0,
+        "LONGEST_FLOW_PKT": 105.0,
+        "SHORTEST_FLOW_PKT": 52.0,
+        "MIN_IP_PKT_LEN": 52.0,
+        "MAX_IP_PKT_LEN": 105.0,
+        "SRC_TO_DST_SECOND_BYTES": 345232.0,
+        "DST_TO_SRC_SECOND_BYTES": 301232.0,
+        "RETRANSMITTED_IN_BYTES": 0.0,
+        "RETRANSMITTED_IN_PKTS": 0.0,
+        "RETRANSMITTED_OUT_BYTES": 0.0,
+        "RETRANSMITTED_OUT_PKTS": 0.0,
+        "SRC_TO_DST_AVG_THROUGHPUT": 1856000.0,
+        "DST_TO_SRC_AVG_THROUGHPUT": 1688000.0,
+        "NUM_PKTS_UP_TO_128_BYTES": 17.0,
+        "NUM_PKTS_128_TO_256_BYTES": 0.0,
+        "NUM_PKTS_256_TO_512_BYTES": 0.0,
+        "NUM_PKTS_512_TO_1024_BYTES": 0.0,
+        "NUM_PKTS_1024_TO_1514_BYTES": 0.0,
+        "TCP_WIN_MAX_IN": 229.0,
+        "TCP_WIN_MAX_OUT": 46.0,
+        "ICMP_TYPE": 0.0,
+        "ICMP_IPV4_TYPE": 0.0,
+        "DNS_QUERY_ID": 0.0,
+        "DNS_QUERY_TYPE": 0.0,
+        "DNS_TTL_ANSWER": 0.0,
+        "FTP_COMMAND_RET_CODE": 530.0
+      },
+      "explanation": {
+        "row": 1,
+        "label": 1,
+        "prediction": "Attack",
+        "attackProbability": 0.92,
+        "confidence": 0.92,
+        "outsideObservedRange": [],
+        "explainedClass": "Attack",
+        "method": "SHAP TreeExplainer",
+        "outputSpace": "probability",
+        "baseValue": 0.6377055833333333,
+        "sumContributions": 0.28229441666666144,
+        "reconstructedProbability": 0.9199999999999947,
+        "additivityError": 5.329070518200751e-15,
+        "backgroundRows": null,
+        "baselineSource": "training-path counts recorded in the forest",
+        "contributions": [
+          {
+            "feature": "SERVER_TCP_FLAGS",
+            "value": 24.0,
+            "scaledValue": 0.10762331838565023,
+            "shapValue": 0.09442745721242662,
+            "percentagePoints": 9.442745721242662,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "CLIENT_TCP_FLAGS",
+            "value": 24.0,
+            "scaledValue": 0.10810810810810811,
+            "shapValue": 0.06151035581867081,
+            "percentagePoints": 6.151035581867081,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "L7_PROTO",
+            "value": 1.0,
+            "scaledValue": 0.004032258064516129,
+            "shapValue": 0.04675889192574392,
+            "percentagePoints": 4.675889192574393,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "MAX_IP_PKT_LEN",
+            "value": 105.0,
+            "scaledValue": 0.0014986376021798363,
+            "shapValue": 0.0382527374203321,
+            "percentagePoints": 3.8252737420332097,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "TCP_WIN_MAX_IN",
+            "value": 229.0,
+            "scaledValue": 0.0034943160143434807,
+            "shapValue": 0.035311342278833355,
+            "percentagePoints": 3.5311342278833355,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "DST_TO_SRC_AVG_THROUGHPUT",
+            "value": 1688000.0,
+            "scaledValue": 0.0003950962466440787,
+            "shapValue": -0.02593199140782471,
+            "percentagePoints": -2.593199140782471,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "DNS_QUERY_TYPE",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": 0.017456930650605915,
+            "percentagePoints": 1.7456930650605915,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "OUT_PKTS",
+            "value": 2.0,
+            "scaledValue": 0.0001889823301521308,
+            "shapValue": 0.013561759765700261,
+            "percentagePoints": 1.356175976570026,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "OUT_BYTES",
+            "value": 158.0,
+            "scaledValue": 4.9499413682577805e-05,
+            "shapValue": -0.006954719096182991,
+            "percentagePoints": -0.6954719096182991,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "IN_BYTES",
+            "value": 121.0,
+            "scaledValue": 4.5228543308456345e-05,
+            "shapValue": 0.006268814326447594,
+            "percentagePoints": 0.6268814326447594,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "ICMP_TYPE",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": 0.002956091704078501,
+            "percentagePoints": 0.29560917040785006,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "RETRANSMITTED_OUT_PKTS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.0012254383360895897,
+            "percentagePoints": -0.12254383360895897,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "RETRANSMITTED_OUT_BYTES",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.0008846493364626646,
+            "percentagePoints": -0.08846493364626647,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "FLOW_DURATION_MILLISECONDS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": 0.0007681861448909226,
+            "percentagePoints": 0.07681861448909226,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "DST_TO_SRC_SECOND_BYTES",
+            "value": 301232.0,
+            "scaledValue": 7.528539177411252e-119,
+            "shapValue": 1.864759549130338e-05,
+            "percentagePoints": 0.001864759549130338,
+            "direction": "toward_attack"
+          }
+        ],
+        "selectedFeatureCount": 15,
+        "note": "Contributions explain this model's attack probability relative to a baseline derived from training-path counts recorded in the forest. They are associations, not proof that a feature caused an attack. Confidence is an uncalibrated Random Forest probability."
+      }
+    },
+    {
+      "id": "test-1",
+      "testRow": 1,
+      "truth": "Attack",
+      "trueAttackType": "xss",
+      "record": {
+        "PROTOCOL": 17.0,
+        "L7_PROTO": 0.0,
+        "IN_BYTES": 65.0,
+        "IN_PKTS": 1.0,
+        "OUT_BYTES": 65.0,
+        "OUT_PKTS": 1.0,
+        "TCP_FLAGS": 0.0,
+        "CLIENT_TCP_FLAGS": 0.0,
+        "SERVER_TCP_FLAGS": 0.0,
+        "FLOW_DURATION_MILLISECONDS": 0.0,
+        "DURATION_IN": 0.0,
+        "DURATION_OUT": 0.0,
+        "MIN_TTL": 0.0,
+        "MAX_TTL": 0.0,
+        "LONGEST_FLOW_PKT": 65.0,
+        "SHORTEST_FLOW_PKT": 65.0,
+        "MIN_IP_PKT_LEN": 65.0,
+        "MAX_IP_PKT_LEN": 65.0,
+        "SRC_TO_DST_SECOND_BYTES": 65.0,
+        "DST_TO_SRC_SECOND_BYTES": 65.0,
+        "RETRANSMITTED_IN_BYTES": 0.0,
+        "RETRANSMITTED_IN_PKTS": 0.0,
+        "RETRANSMITTED_OUT_BYTES": 0.0,
+        "RETRANSMITTED_OUT_PKTS": 0.0,
+        "SRC_TO_DST_AVG_THROUGHPUT": 520000.0,
+        "DST_TO_SRC_AVG_THROUGHPUT": 520000.0,
+        "NUM_PKTS_UP_TO_128_BYTES": 2.0,
+        "NUM_PKTS_128_TO_256_BYTES": 0.0,
+        "NUM_PKTS_256_TO_512_BYTES": 0.0,
+        "NUM_PKTS_512_TO_1024_BYTES": 0.0,
+        "NUM_PKTS_1024_TO_1514_BYTES": 0.0,
+        "TCP_WIN_MAX_IN": 0.0,
+        "TCP_WIN_MAX_OUT": 0.0,
+        "ICMP_TYPE": 0.0,
+        "ICMP_IPV4_TYPE": 0.0,
+        "DNS_QUERY_ID": 20638.0,
+        "DNS_QUERY_TYPE": 28.0,
+        "DNS_TTL_ANSWER": 0.0,
+        "FTP_COMMAND_RET_CODE": 0.0
+      },
+      "explanation": {
+        "row": 1,
+        "label": 1,
+        "prediction": "Attack",
+        "attackProbability": 0.9995991580506306,
+        "confidence": 0.9995991580506306,
+        "outsideObservedRange": [],
+        "explainedClass": "Attack",
+        "method": "SHAP TreeExplainer",
+        "outputSpace": "probability",
+        "baseValue": 0.6377055833333333,
+        "sumContributions": 0.3618935747172967,
+        "reconstructedProbability": 0.99959915805063,
+        "additivityError": 5.551115123125783e-16,
+        "backgroundRows": null,
+        "baselineSource": "training-path counts recorded in the forest",
+        "contributions": [
+          {
+            "feature": "DST_TO_SRC_AVG_THROUGHPUT",
+            "value": 520000.0,
+            "scaledValue": 0.00012171211389509534,
+            "shapValue": 0.0950141027948588,
+            "percentagePoints": 9.501410279485881,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "MAX_IP_PKT_LEN",
+            "value": 65.0,
+            "scaledValue": 0.0007201245620864149,
+            "shapValue": 0.09300579775849373,
+            "percentagePoints": 9.300579775849373,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "OUT_BYTES",
+            "value": 65.0,
+            "scaledValue": 2.0363682844098463e-05,
+            "shapValue": 0.08657464110034152,
+            "percentagePoints": 8.657464110034152,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "IN_BYTES",
+            "value": 65.0,
+            "scaledValue": 2.3580693519793478e-05,
+            "shapValue": 0.06427364510119894,
+            "percentagePoints": 6.427364510119895,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "DNS_QUERY_TYPE",
+            "value": 28.0,
+            "scaledValue": 0.10980392156862745,
+            "shapValue": 0.02877163769728176,
+            "percentagePoints": 2.877163769728176,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "OUT_PKTS",
+            "value": 1.0,
+            "scaledValue": 9.44911650760654e-05,
+            "shapValue": 0.021991226425730884,
+            "percentagePoints": 2.1991226425730885,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "SERVER_TCP_FLAGS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.01611011964695046,
+            "percentagePoints": -1.611011964695046,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "L7_PROTO",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.010498695496856118,
+            "percentagePoints": -1.0498695496856119,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "FLOW_DURATION_MILLISECONDS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.0007739905926224319,
+            "percentagePoints": -0.07739905926224319,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "RETRANSMITTED_OUT_PKTS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.0006061854329640659,
+            "percentagePoints": -0.06061854329640659,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "ICMP_TYPE",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": 0.0005856808306357513,
+            "percentagePoints": 0.058568083063575124,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "RETRANSMITTED_OUT_BYTES",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.00037507772655965914,
+            "percentagePoints": -0.037507772655965915,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "TCP_WIN_MAX_IN",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": 0.0001936283111160284,
+            "percentagePoints": 0.01936283111160284,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "CLIENT_TCP_FLAGS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.00015284936523175227,
+            "percentagePoints": -0.015284936523175228,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "DST_TO_SRC_SECOND_BYTES",
+            "value": 65.0,
+            "scaledValue": 1.6245121585081644e-122,
+            "shapValue": 1.3295882380832488e-07,
+            "percentagePoints": 1.3295882380832488e-05,
+            "direction": "toward_attack"
+          }
+        ],
+        "selectedFeatureCount": 15,
+        "note": "Contributions explain this model's attack probability relative to a baseline derived from training-path counts recorded in the forest. They are associations, not proof that a feature caused an attack. Confidence is an uncalibrated Random Forest probability."
+      }
+    },
+    {
+      "id": "test-3",
+      "testRow": 3,
+      "truth": "Attack",
+      "trueAttackType": "scanning",
+      "record": {
+        "PROTOCOL": 6.0,
+        "L7_PROTO": 7.0,
+        "IN_BYTES": 40.0,
+        "IN_PKTS": 1.0,
+        "OUT_BYTES": 0.0,
+        "OUT_PKTS": 0.0,
+        "TCP_FLAGS": 16.0,
+        "CLIENT_TCP_FLAGS": 16.0,
+        "SERVER_TCP_FLAGS": 0.0,
+        "FLOW_DURATION_MILLISECONDS": 0.0,
+        "DURATION_IN": 0.0,
+        "DURATION_OUT": 0.0,
+        "MIN_TTL": 0.0,
+        "MAX_TTL": 0.0,
+        "LONGEST_FLOW_PKT": 40.0,
+        "SHORTEST_FLOW_PKT": 40.0,
+        "MIN_IP_PKT_LEN": 0.0,
+        "MAX_IP_PKT_LEN": 40.0,
+        "SRC_TO_DST_SECOND_BYTES": 40.0,
+        "DST_TO_SRC_SECOND_BYTES": 0.0,
+        "RETRANSMITTED_IN_BYTES": 0.0,
+        "RETRANSMITTED_IN_PKTS": 0.0,
+        "RETRANSMITTED_OUT_BYTES": 0.0,
+        "RETRANSMITTED_OUT_PKTS": 0.0,
+        "SRC_TO_DST_AVG_THROUGHPUT": 320000.0,
+        "DST_TO_SRC_AVG_THROUGHPUT": 0.0,
+        "NUM_PKTS_UP_TO_128_BYTES": 1.0,
+        "NUM_PKTS_128_TO_256_BYTES": 0.0,
+        "NUM_PKTS_256_TO_512_BYTES": 0.0,
+        "NUM_PKTS_512_TO_1024_BYTES": 0.0,
+        "NUM_PKTS_1024_TO_1514_BYTES": 0.0,
+        "TCP_WIN_MAX_IN": 1024.0,
+        "TCP_WIN_MAX_OUT": 0.0,
+        "ICMP_TYPE": 0.0,
+        "ICMP_IPV4_TYPE": 0.0,
+        "DNS_QUERY_ID": 0.0,
+        "DNS_QUERY_TYPE": 0.0,
+        "DNS_TTL_ANSWER": 0.0,
+        "FTP_COMMAND_RET_CODE": 0.0
+      },
+      "explanation": {
+        "row": 1,
+        "label": 1,
+        "prediction": "Attack",
+        "attackProbability": 1.0,
+        "confidence": 1.0,
+        "outsideObservedRange": [],
+        "explainedClass": "Attack",
+        "method": "SHAP TreeExplainer",
+        "outputSpace": "probability",
+        "baseValue": 0.6377055833333333,
+        "sumContributions": 0.362294416666666,
+        "reconstructedProbability": 0.9999999999999993,
+        "additivityError": 6.661338147750939e-16,
+        "backgroundRows": null,
+        "baselineSource": "training-path counts recorded in the forest",
+        "contributions": [
+          {
+            "feature": "L7_PROTO",
+            "value": 7.0,
+            "scaledValue": 0.028225806451612902,
+            "shapValue": 0.16480475579494733,
+            "percentagePoints": 16.480475579494733,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "CLIENT_TCP_FLAGS",
+            "value": 16.0,
+            "scaledValue": 0.07207207207207207,
+            "shapValue": 0.07398391890143274,
+            "percentagePoints": 7.398391890143275,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "MAX_IP_PKT_LEN",
+            "value": 40.0,
+            "scaledValue": 0.0002335539120280264,
+            "shapValue": 0.06250896056036462,
+            "percentagePoints": 6.250896056036462,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "IN_BYTES",
+            "value": 40.0,
+            "scaledValue": 1.3916474864140414e-05,
+            "shapValue": 0.044201346538252306,
+            "percentagePoints": 4.42013465382523,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "OUT_PKTS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": 0.009556640814448195,
+            "percentagePoints": 0.9556640814448194,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "OUT_BYTES",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": 0.007236462171635488,
+            "percentagePoints": 0.7236462171635488,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "TCP_WIN_MAX_IN",
+            "value": 1024.0,
+            "scaledValue": 0.015625238422217136,
+            "shapValue": 0.007183327803995075,
+            "percentagePoints": 0.7183327803995075,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "SERVER_TCP_FLAGS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.00584149682934379,
+            "percentagePoints": -0.584149682934379,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "DNS_QUERY_TYPE",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.0021364012701862063,
+            "percentagePoints": -0.21364012701862062,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "DST_TO_SRC_AVG_THROUGHPUT",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": 0.0013829340757904268,
+            "percentagePoints": 0.13829340757904268,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "FLOW_DURATION_MILLISECONDS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.001158656319828135,
+            "percentagePoints": -0.1158656319828135,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "ICMP_TYPE",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": 0.0008165271059258282,
+            "percentagePoints": 0.08165271059258282,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "RETRANSMITTED_OUT_PKTS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.00012304364279404792,
+            "percentagePoints": -0.012304364279404793,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "RETRANSMITTED_OUT_BYTES",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.00012102264035004009,
+            "percentagePoints": -0.01210226403500401,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "DST_TO_SRC_SECOND_BYTES",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": 1.6360237619602783e-07,
+            "percentagePoints": 1.6360237619602782e-05,
+            "direction": "toward_attack"
+          }
+        ],
+        "selectedFeatureCount": 15,
+        "note": "Contributions explain this model's attack probability relative to a baseline derived from training-path counts recorded in the forest. They are associations, not proof that a feature caused an attack. Confidence is an uncalibrated Random Forest probability."
+      }
+    },
+    {
+      "id": "test-698",
+      "testRow": 698,
+      "truth": "Attack",
+      "trueAttackType": "scanning",
+      "record": {
+        "PROTOCOL": 6.0,
+        "L7_PROTO": 7.0,
+        "IN_BYTES": 533.0,
+        "IN_PKTS": 5.0,
+        "OUT_BYTES": 202.0,
+        "OUT_PKTS": 2.0,
+        "TCP_FLAGS": 30.0,
+        "CLIENT_TCP_FLAGS": 30.0,
+        "SERVER_TCP_FLAGS": 26.0,
+        "FLOW_DURATION_MILLISECONDS": 0.0,
+        "DURATION_IN": 0.0,
+        "DURATION_OUT": 0.0,
+        "MIN_TTL": 64.0,
+        "MAX_TTL": 64.0,
+        "LONGEST_FLOW_PKT": 353.0,
+        "SHORTEST_FLOW_PKT": 40.0,
+        "MIN_IP_PKT_LEN": 40.0,
+        "MAX_IP_PKT_LEN": 353.0,
+        "SRC_TO_DST_SECOND_BYTES": 533.0,
+        "DST_TO_SRC_SECOND_BYTES": 202.0,
+        "RETRANSMITTED_IN_BYTES": 0.0,
+        "RETRANSMITTED_IN_PKTS": 0.0,
+        "RETRANSMITTED_OUT_BYTES": 0.0,
+        "RETRANSMITTED_OUT_PKTS": 0.0,
+        "SRC_TO_DST_AVG_THROUGHPUT": 4264000.0,
+        "DST_TO_SRC_AVG_THROUGHPUT": 1616000.0,
+        "NUM_PKTS_UP_TO_128_BYTES": 5.0,
+        "NUM_PKTS_128_TO_256_BYTES": 1.0,
+        "NUM_PKTS_256_TO_512_BYTES": 1.0,
+        "NUM_PKTS_512_TO_1024_BYTES": 0.0,
+        "NUM_PKTS_1024_TO_1514_BYTES": 0.0,
+        "TCP_WIN_MAX_IN": 29200.0,
+        "TCP_WIN_MAX_OUT": 65535.0,
+        "ICMP_TYPE": 0.0,
+        "ICMP_IPV4_TYPE": 0.0,
+        "DNS_QUERY_ID": 0.0,
+        "DNS_QUERY_TYPE": 0.0,
+        "DNS_TTL_ANSWER": 0.0,
+        "FTP_COMMAND_RET_CODE": 0.0
+      },
+      "explanation": {
+        "row": 1,
+        "label": 0,
+        "prediction": "Benign",
+        "attackProbability": 0.1,
+        "confidence": 0.9,
+        "outsideObservedRange": [],
+        "explainedClass": "Attack",
+        "method": "SHAP TreeExplainer",
+        "outputSpace": "probability",
+        "baseValue": 0.6377055833333333,
+        "sumContributions": -0.5377055833333332,
+        "reconstructedProbability": 0.10000000000000009,
+        "additivityError": 8.326672684688674e-17,
+        "backgroundRows": null,
+        "baselineSource": "training-path counts recorded in the forest",
+        "contributions": [
+          {
+            "feature": "CLIENT_TCP_FLAGS",
+            "value": 30.0,
+            "scaledValue": 0.13513513513513514,
+            "shapValue": -0.21233858201400843,
+            "percentagePoints": -21.233858201400842,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "OUT_BYTES",
+            "value": 202.0,
+            "scaledValue": 6.328406053089062e-05,
+            "shapValue": -0.11983074259873241,
+            "percentagePoints": -11.983074259873241,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "DST_TO_SRC_AVG_THROUGHPUT",
+            "value": 1616000.0,
+            "scaledValue": 0.00037824380010475784,
+            "shapValue": -0.08283992183670608,
+            "percentagePoints": -8.283992183670607,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "OUT_PKTS",
+            "value": 2.0,
+            "scaledValue": 0.0001889823301521308,
+            "shapValue": -0.06755099879413337,
+            "percentagePoints": -6.755099879413337,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "MAX_IP_PKT_LEN",
+            "value": 353.0,
+            "scaledValue": 0.006325418450759049,
+            "shapValue": -0.05905540271498886,
+            "percentagePoints": -5.905540271498886,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "TCP_WIN_MAX_IN",
+            "value": 29200.0,
+            "scaledValue": 0.44556343938353554,
+            "shapValue": 0.030824079573706926,
+            "percentagePoints": 3.082407957370693,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "SERVER_TCP_FLAGS",
+            "value": 26.0,
+            "scaledValue": 0.11659192825112108,
+            "shapValue": -0.02492672629348078,
+            "percentagePoints": -2.4926726293480783,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "L7_PROTO",
+            "value": 7.0,
+            "scaledValue": 0.028225806451612902,
+            "shapValue": 0.012989367903894385,
+            "percentagePoints": 1.2989367903894384,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "IN_BYTES",
+            "value": 533.0,
+            "scaledValue": 0.00020449486675361885,
+            "shapValue": -0.007945210376773162,
+            "percentagePoints": -0.7945210376773162,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "FLOW_DURATION_MILLISECONDS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.0062331721926086586,
+            "percentagePoints": -0.6233172192608658,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "DNS_QUERY_TYPE",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": 0.0009667369374747872,
+            "percentagePoints": 0.09667369374747872,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "RETRANSMITTED_OUT_PKTS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.0007546123210925654,
+            "percentagePoints": -0.07546123210925654,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "ICMP_TYPE",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.0006241227504602005,
+            "percentagePoints": -0.062412275046020045,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "RETRANSMITTED_OUT_BYTES",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.00038775546177165,
+            "percentagePoints": -0.038775546177165,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "DST_TO_SRC_SECOND_BYTES",
+            "value": 202.0,
+            "scaledValue": 5.048483938748449e-122,
+            "shapValue": 1.4796063469632865e-06,
+            "percentagePoints": 0.00014796063469632866,
+            "direction": "toward_attack"
+          }
+        ],
+        "selectedFeatureCount": 15,
+        "note": "Contributions explain this model's attack probability relative to a baseline derived from training-path counts recorded in the forest. They are associations, not proof that a feature caused an attack. Confidence is an uncalibrated Random Forest probability."
+      }
+    },
+    {
+      "id": "test-1020",
+      "testRow": 1020,
+      "truth": "Attack",
+      "trueAttackType": "scanning",
+      "record": {
+        "PROTOCOL": 6.0,
+        "L7_PROTO": 4.0,
+        "IN_BYTES": 471.0,
+        "IN_PKTS": 7.0,
+        "OUT_BYTES": 565.0,
+        "OUT_PKTS": 7.0,
+        "TCP_FLAGS": 31.0,
+        "CLIENT_TCP_FLAGS": 30.0,
+        "SERVER_TCP_FLAGS": 27.0,
+        "FLOW_DURATION_MILLISECONDS": 0.0,
+        "DURATION_IN": 0.0,
+        "DURATION_OUT": 0.0,
+        "MIN_TTL": 64.0,
+        "MAX_TTL": 64.0,
+        "LONGEST_FLOW_PKT": 184.0,
+        "SHORTEST_FLOW_PKT": 40.0,
+        "MIN_IP_PKT_LEN": 40.0,
+        "MAX_IP_PKT_LEN": 184.0,
+        "SRC_TO_DST_SECOND_BYTES": 471.0,
+        "DST_TO_SRC_SECOND_BYTES": 565.0,
+        "RETRANSMITTED_IN_BYTES": 0.0,
+        "RETRANSMITTED_IN_PKTS": 0.0,
+        "RETRANSMITTED_OUT_BYTES": 0.0,
+        "RETRANSMITTED_OUT_PKTS": 0.0,
+        "SRC_TO_DST_AVG_THROUGHPUT": 3768000.0,
+        "DST_TO_SRC_AVG_THROUGHPUT": 4520000.0,
+        "NUM_PKTS_UP_TO_128_BYTES": 12.0,
+        "NUM_PKTS_128_TO_256_BYTES": 2.0,
+        "NUM_PKTS_256_TO_512_BYTES": 0.0,
+        "NUM_PKTS_512_TO_1024_BYTES": 0.0,
+        "NUM_PKTS_1024_TO_1514_BYTES": 0.0,
+        "TCP_WIN_MAX_IN": 29200.0,
+        "TCP_WIN_MAX_OUT": 28960.0,
+        "ICMP_TYPE": 0.0,
+        "ICMP_IPV4_TYPE": 0.0,
+        "DNS_QUERY_ID": 0.0,
+        "DNS_QUERY_TYPE": 0.0,
+        "DNS_TTL_ANSWER": 0.0,
+        "FTP_COMMAND_RET_CODE": 0.0
+      },
+      "explanation": {
+        "row": 1,
+        "label": 0,
+        "prediction": "Benign",
+        "attackProbability": 0.24,
+        "confidence": 0.76,
+        "outsideObservedRange": [],
+        "explainedClass": "Attack",
+        "method": "SHAP TreeExplainer",
+        "outputSpace": "probability",
+        "baseValue": 0.6377055833333333,
+        "sumContributions": -0.39770558333333117,
+        "reconstructedProbability": 0.2400000000000021,
+        "additivityError": 2.1094237467877974e-15,
+        "backgroundRows": null,
+        "baselineSource": "training-path counts recorded in the forest",
+        "contributions": [
+          {
+            "feature": "CLIENT_TCP_FLAGS",
+            "value": 30.0,
+            "scaledValue": 0.13513513513513514,
+            "shapValue": -0.20546091927882987,
+            "percentagePoints": -20.546091927882987,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "OUT_BYTES",
+            "value": 565.0,
+            "scaledValue": 0.00017700739702947125,
+            "shapValue": -0.07287659045381868,
+            "percentagePoints": -7.287659045381869,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "L7_PROTO",
+            "value": 4.0,
+            "scaledValue": 0.016129032258064516,
+            "shapValue": -0.052757893869031035,
+            "percentagePoints": -5.275789386903104,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "DST_TO_SRC_AVG_THROUGHPUT",
+            "value": 4520000.0,
+            "scaledValue": 0.0010579591438573672,
+            "shapValue": -0.0465955460168308,
+            "percentagePoints": -4.65955460168308,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "MAX_IP_PKT_LEN",
+            "value": 184.0,
+            "scaledValue": 0.003036200856364344,
+            "shapValue": -0.04613094910466763,
+            "percentagePoints": -4.613094910466764,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "TCP_WIN_MAX_IN",
+            "value": 29200.0,
+            "scaledValue": 0.44556343938353554,
+            "shapValue": 0.031002116258633583,
+            "percentagePoints": 3.1002116258633583,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "OUT_PKTS",
+            "value": 7.0,
+            "scaledValue": 0.0006614381555324578,
+            "shapValue": -0.02149174751562137,
+            "percentagePoints": -2.149174751562137,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "SERVER_TCP_FLAGS",
+            "value": 27.0,
+            "scaledValue": 0.1210762331838565,
+            "shapValue": 0.016100534525606367,
+            "percentagePoints": 1.6100534525606367,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "IN_BYTES",
+            "value": 471.0,
+            "scaledValue": 0.00018052760448759926,
+            "shapValue": 0.00985513306791741,
+            "percentagePoints": 0.985513306791741,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "FLOW_DURATION_MILLISECONDS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.00627264691666889,
+            "percentagePoints": -0.627264691666889,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "RETRANSMITTED_OUT_PKTS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.003779546345334839,
+            "percentagePoints": -0.3779546345334839,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "DNS_QUERY_TYPE",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": 0.0025659129760136306,
+            "percentagePoints": 0.25659129760136307,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "RETRANSMITTED_OUT_BYTES",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.002146365213980907,
+            "percentagePoints": -0.21463652139809072,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "ICMP_TYPE",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": 0.0002823547168391714,
+            "percentagePoints": 0.028235471683917143,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "DST_TO_SRC_SECOND_BYTES",
+            "value": 565.0,
+            "scaledValue": 1.412075953164789e-121,
+            "shapValue": 5.698364427702957e-07,
+            "percentagePoints": 5.698364427702957e-05,
+            "direction": "toward_attack"
+          }
+        ],
+        "selectedFeatureCount": 15,
+        "note": "Contributions explain this model's attack probability relative to a baseline derived from training-path counts recorded in the forest. They are associations, not proof that a feature caused an attack. Confidence is an uncalibrated Random Forest probability."
+      }
+    },
+    {
+      "id": "test-9781",
+      "testRow": 9781,
+      "truth": "Attack",
+      "trueAttackType": "injection",
+      "record": {
+        "PROTOCOL": 6.0,
+        "L7_PROTO": 0.0,
+        "IN_BYTES": 472.0,
+        "IN_PKTS": 6.0,
+        "OUT_BYTES": 343.0,
+        "OUT_PKTS": 6.0,
+        "TCP_FLAGS": 31.0,
+        "CLIENT_TCP_FLAGS": 27.0,
+        "SERVER_TCP_FLAGS": 31.0,
+        "FLOW_DURATION_MILLISECONDS": 0.0,
+        "DURATION_IN": 0.0,
+        "DURATION_OUT": 0.0,
+        "MIN_TTL": 64.0,
+        "MAX_TTL": 64.0,
+        "LONGEST_FLOW_PKT": 197.0,
+        "SHORTEST_FLOW_PKT": 40.0,
+        "MIN_IP_PKT_LEN": 40.0,
+        "MAX_IP_PKT_LEN": 197.0,
+        "SRC_TO_DST_SECOND_BYTES": 472.0,
+        "DST_TO_SRC_SECOND_BYTES": 343.0,
+        "RETRANSMITTED_IN_BYTES": 0.0,
+        "RETRANSMITTED_IN_PKTS": 0.0,
+        "RETRANSMITTED_OUT_BYTES": 0.0,
+        "RETRANSMITTED_OUT_PKTS": 0.0,
+        "SRC_TO_DST_AVG_THROUGHPUT": 3776000.0,
+        "DST_TO_SRC_AVG_THROUGHPUT": 2744000.0,
+        "NUM_PKTS_UP_TO_128_BYTES": 11.0,
+        "NUM_PKTS_128_TO_256_BYTES": 1.0,
+        "NUM_PKTS_256_TO_512_BYTES": 0.0,
+        "NUM_PKTS_512_TO_1024_BYTES": 0.0,
+        "NUM_PKTS_1024_TO_1514_BYTES": 0.0,
+        "TCP_WIN_MAX_IN": 29200.0,
+        "TCP_WIN_MAX_OUT": 28960.0,
+        "ICMP_TYPE": 0.0,
+        "ICMP_IPV4_TYPE": 0.0,
+        "DNS_QUERY_ID": 0.0,
+        "DNS_QUERY_TYPE": 0.0,
+        "DNS_TTL_ANSWER": 0.0,
+        "FTP_COMMAND_RET_CODE": 0.0
+      },
+      "explanation": {
+        "row": 1,
+        "label": 0,
+        "prediction": "Benign",
+        "attackProbability": 0.5,
+        "confidence": 0.5,
+        "outsideObservedRange": [],
+        "explainedClass": "Attack",
+        "method": "SHAP TreeExplainer",
+        "outputSpace": "probability",
+        "baseValue": 0.6377055833333333,
+        "sumContributions": -0.13770558333333652,
+        "reconstructedProbability": 0.4999999999999968,
+        "additivityError": 3.219646771412954e-15,
+        "backgroundRows": null,
+        "baselineSource": "training-path counts recorded in the forest",
+        "contributions": [
+          {
+            "feature": "SERVER_TCP_FLAGS",
+            "value": 31.0,
+            "scaledValue": 0.1390134529147982,
+            "shapValue": -0.08895592262435374,
+            "percentagePoints": -8.895592262435374,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "L7_PROTO",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.07454833837723232,
+            "percentagePoints": -7.454833837723232,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "TCP_WIN_MAX_IN",
+            "value": 29200.0,
+            "scaledValue": 0.44556343938353554,
+            "shapValue": 0.07038978302082413,
+            "percentagePoints": 7.0389783020824135,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "MAX_IP_PKT_LEN",
+            "value": 197.0,
+            "scaledValue": 0.003289217594394706,
+            "shapValue": -0.03223317572892141,
+            "percentagePoints": -3.223317572892141,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "FLOW_DURATION_MILLISECONDS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.01805456893441671,
+            "percentagePoints": -1.805456893441671,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "OUT_BYTES",
+            "value": 343.0,
+            "scaledValue": 0.00010745758793116573,
+            "shapValue": -0.01657561793562797,
+            "percentagePoints": -1.6575617935627969,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "OUT_PKTS",
+            "value": 6.0,
+            "scaledValue": 0.0005669469904563924,
+            "shapValue": 0.012955488616783927,
+            "percentagePoints": 1.2955488616783928,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "IN_BYTES",
+            "value": 472.0,
+            "scaledValue": 0.00018091417323382538,
+            "shapValue": 0.01130542617746005,
+            "percentagePoints": 1.130542617746005,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "DST_TO_SRC_AVG_THROUGHPUT",
+            "value": 2744000.0,
+            "scaledValue": 0.0006422654625541184,
+            "shapValue": -0.006450211691135695,
+            "percentagePoints": -0.6450211691135694,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "CLIENT_TCP_FLAGS",
+            "value": 27.0,
+            "scaledValue": 0.12162162162162161,
+            "shapValue": 0.004771792056164306,
+            "percentagePoints": 0.4771792056164306,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "RETRANSMITTED_OUT_PKTS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.0033101026819018593,
+            "percentagePoints": -0.3310102681901859,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "DNS_QUERY_TYPE",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": 0.003259620738306181,
+            "percentagePoints": 0.3259620738306181,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "RETRANSMITTED_OUT_BYTES",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.00268721123629622,
+            "percentagePoints": -0.268721123629622,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "ICMP_TYPE",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": 0.0024268791021743417,
+            "percentagePoints": 0.2426879102174342,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "DST_TO_SRC_SECOND_BYTES",
+            "value": 343.0,
+            "scaledValue": 8.572425697973852e-122,
+            "shapValue": 5.761648364458426e-07,
+            "percentagePoints": 5.761648364458426e-05,
+            "direction": "toward_attack"
+          }
+        ],
+        "selectedFeatureCount": 15,
+        "note": "Contributions explain this model's attack probability relative to a baseline derived from training-path counts recorded in the forest. They are associations, not proof that a feature caused an attack. Confidence is an uncalibrated Random Forest probability."
+      }
+    },
+    {
+      "id": "test-12588",
+      "testRow": 12588,
+      "truth": "Attack",
+      "trueAttackType": "scanning",
+      "record": {
+        "PROTOCOL": 6.0,
+        "L7_PROTO": 0.0,
+        "IN_BYTES": 248.0,
+        "IN_PKTS": 6.0,
+        "OUT_BYTES": 288.0,
+        "OUT_PKTS": 6.0,
+        "TCP_FLAGS": 22.0,
+        "CLIENT_TCP_FLAGS": 6.0,
+        "SERVER_TCP_FLAGS": 18.0,
+        "FLOW_DURATION_MILLISECONDS": 4294233.0,
+        "DURATION_IN": 734.0,
+        "DURATION_OUT": 719.0,
+        "MIN_TTL": 64.0,
+        "MAX_TTL": 64.0,
+        "LONGEST_FLOW_PKT": 48.0,
+        "SHORTEST_FLOW_PKT": 40.0,
+        "MIN_IP_PKT_LEN": 40.0,
+        "MAX_IP_PKT_LEN": 48.0,
+        "SRC_TO_DST_SECOND_BYTES": 248.0,
+        "DST_TO_SRC_SECOND_BYTES": 288.0,
+        "RETRANSMITTED_IN_BYTES": 0.0,
+        "RETRANSMITTED_IN_PKTS": 0.0,
+        "RETRANSMITTED_OUT_BYTES": 0.0,
+        "RETRANSMITTED_OUT_PKTS": 0.0,
+        "SRC_TO_DST_AVG_THROUGHPUT": 0.0,
+        "DST_TO_SRC_AVG_THROUGHPUT": 0.0,
+        "NUM_PKTS_UP_TO_128_BYTES": 12.0,
+        "NUM_PKTS_128_TO_256_BYTES": 0.0,
+        "NUM_PKTS_256_TO_512_BYTES": 0.0,
+        "NUM_PKTS_512_TO_1024_BYTES": 0.0,
+        "NUM_PKTS_1024_TO_1514_BYTES": 0.0,
+        "TCP_WIN_MAX_IN": 4096.0,
+        "TCP_WIN_MAX_OUT": 5840.0,
+        "ICMP_TYPE": 0.0,
+        "ICMP_IPV4_TYPE": 0.0,
+        "DNS_QUERY_ID": 0.0,
+        "DNS_QUERY_TYPE": 0.0,
+        "DNS_TTL_ANSWER": 0.0,
+        "FTP_COMMAND_RET_CODE": 0.0
+      },
+      "explanation": {
+        "row": 1,
+        "label": 1,
+        "prediction": "Attack",
+        "attackProbability": 0.5018181818181818,
+        "confidence": 0.5018181818181818,
+        "outsideObservedRange": [],
+        "explainedClass": "Attack",
+        "method": "SHAP TreeExplainer",
+        "outputSpace": "probability",
+        "baseValue": 0.6377055833333333,
+        "sumContributions": -0.13588740151515222,
+        "reconstructedProbability": 0.501818181818181,
+        "additivityError": 7.771561172376096e-16,
+        "backgroundRows": null,
+        "baselineSource": "training-path counts recorded in the forest",
+        "contributions": [
+          {
+            "feature": "TCP_WIN_MAX_IN",
+            "value": 4096.0,
+            "scaledValue": 0.06250095368886854,
+            "shapValue": -0.0873880486502454,
+            "percentagePoints": -8.73880486502454,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "CLIENT_TCP_FLAGS",
+            "value": 6.0,
+            "scaledValue": 0.02702702702702703,
+            "shapValue": 0.05540811893695683,
+            "percentagePoints": 5.540811893695683,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "MAX_IP_PKT_LEN",
+            "value": 48.0,
+            "scaledValue": 0.0003892565200467107,
+            "shapValue": 0.03987107033704026,
+            "percentagePoints": 3.9871070337040257,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "FLOW_DURATION_MILLISECONDS",
+            "value": 4294233.0,
+            "scaledValue": 0.9998293350867038,
+            "shapValue": -0.03632546880514571,
+            "percentagePoints": -3.6325468805145706,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "L7_PROTO",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.03562152465102949,
+            "percentagePoints": -3.562152465102949,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "OUT_BYTES",
+            "value": 288.0,
+            "scaledValue": 9.022677937077473e-05,
+            "shapValue": -0.026579801187069332,
+            "percentagePoints": -2.6579801187069334,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "IN_BYTES",
+            "value": 248.0,
+            "scaledValue": 9.432277407917391e-05,
+            "shapValue": -0.022409680629785166,
+            "percentagePoints": -2.2409680629785167,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "DST_TO_SRC_AVG_THROUGHPUT",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.013022889099504139,
+            "percentagePoints": -1.3022889099504138,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "DNS_QUERY_TYPE",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.004505081845368042,
+            "percentagePoints": -0.45050818453680425,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "OUT_PKTS",
+            "value": 6.0,
+            "scaledValue": 0.0005669469904563924,
+            "shapValue": -0.002835722335360068,
+            "percentagePoints": -0.2835722335360068,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "RETRANSMITTED_OUT_PKTS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.002762889650335903,
+            "percentagePoints": -0.2762889650335903,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "ICMP_TYPE",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": 0.0018089443753514082,
+            "percentagePoints": 0.1808944375351408,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "RETRANSMITTED_OUT_BYTES",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.0009778203039602226,
+            "percentagePoints": -0.09778203039602226,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "SERVER_TCP_FLAGS",
+            "value": 18.0,
+            "scaledValue": 0.08071748878923767,
+            "shapValue": -0.0005469842330327981,
+            "percentagePoints": -0.05469842330327981,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "DST_TO_SRC_SECOND_BYTES",
+            "value": 288.0,
+            "scaledValue": 7.197838486928482e-122,
+            "shapValue": 3.7622633555055174e-07,
+            "percentagePoints": 3.762263355505517e-05,
+            "direction": "toward_attack"
+          }
+        ],
+        "selectedFeatureCount": 15,
+        "note": "Contributions explain this model's attack probability relative to a baseline derived from training-path counts recorded in the forest. They are associations, not proof that a feature caused an attack. Confidence is an uncalibrated Random Forest probability."
+      }
+    },
+    {
+      "id": "test-21814",
+      "testRow": 21814,
+      "truth": "Attack",
+      "trueAttackType": "dos",
+      "record": {
+        "PROTOCOL": 17.0,
+        "L7_PROTO": 0.0,
+        "IN_BYTES": 50.0,
+        "IN_PKTS": 1.0,
+        "OUT_BYTES": 0.0,
+        "OUT_PKTS": 0.0,
+        "TCP_FLAGS": 0.0,
+        "CLIENT_TCP_FLAGS": 0.0,
+        "SERVER_TCP_FLAGS": 0.0,
+        "FLOW_DURATION_MILLISECONDS": 0.0,
+        "DURATION_IN": 0.0,
+        "DURATION_OUT": 0.0,
+        "MIN_TTL": 0.0,
+        "MAX_TTL": 0.0,
+        "LONGEST_FLOW_PKT": 50.0,
+        "SHORTEST_FLOW_PKT": 50.0,
+        "MIN_IP_PKT_LEN": 0.0,
+        "MAX_IP_PKT_LEN": 50.0,
+        "SRC_TO_DST_SECOND_BYTES": 50.0,
+        "DST_TO_SRC_SECOND_BYTES": 0.0,
+        "RETRANSMITTED_IN_BYTES": 0.0,
+        "RETRANSMITTED_IN_PKTS": 0.0,
+        "RETRANSMITTED_OUT_BYTES": 0.0,
+        "RETRANSMITTED_OUT_PKTS": 0.0,
+        "SRC_TO_DST_AVG_THROUGHPUT": 400000.0,
+        "DST_TO_SRC_AVG_THROUGHPUT": 0.0,
+        "NUM_PKTS_UP_TO_128_BYTES": 1.0,
+        "NUM_PKTS_128_TO_256_BYTES": 0.0,
+        "NUM_PKTS_256_TO_512_BYTES": 0.0,
+        "NUM_PKTS_512_TO_1024_BYTES": 0.0,
+        "NUM_PKTS_1024_TO_1514_BYTES": 0.0,
+        "TCP_WIN_MAX_IN": 0.0,
+        "TCP_WIN_MAX_OUT": 0.0,
+        "ICMP_TYPE": 0.0,
+        "ICMP_IPV4_TYPE": 0.0,
+        "DNS_QUERY_ID": 56451.0,
+        "DNS_QUERY_TYPE": 1.0,
+        "DNS_TTL_ANSWER": 0.0,
+        "FTP_COMMAND_RET_CODE": 0.0
+      },
+      "explanation": {
+        "row": 1,
+        "label": 0,
+        "prediction": "Benign",
+        "attackProbability": 0.4948898145818659,
+        "confidence": 0.5051101854181341,
+        "outsideObservedRange": [],
+        "explainedClass": "Attack",
+        "method": "SHAP TreeExplainer",
+        "outputSpace": "probability",
+        "baseValue": 0.6377055833333333,
+        "sumContributions": -0.14281576875146607,
+        "reconstructedProbability": 0.4948898145818672,
+        "additivityError": 1.3322676295501878e-15,
+        "backgroundRows": null,
+        "baselineSource": "training-path counts recorded in the forest",
+        "contributions": [
+          {
+            "feature": "TCP_WIN_MAX_IN",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.10220498113011321,
+            "percentagePoints": -10.22049811301132,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "DNS_QUERY_TYPE",
+            "value": 1.0,
+            "scaledValue": 0.00392156862745098,
+            "shapValue": 0.08778022228633557,
+            "percentagePoints": 8.778022228633557,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "IN_BYTES",
+            "value": 50.0,
+            "scaledValue": 1.778216232640164e-05,
+            "shapValue": 0.08300530175188586,
+            "percentagePoints": 8.300530175188586,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "DST_TO_SRC_AVG_THROUGHPUT",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.07494436547425594,
+            "percentagePoints": -7.494436547425594,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "OUT_BYTES",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.051852447846525145,
+            "percentagePoints": -5.1852447846525145,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "CLIENT_TCP_FLAGS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.05171330175607167,
+            "percentagePoints": -5.171330175607166,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "MAX_IP_PKT_LEN",
+            "value": 50.0,
+            "scaledValue": 0.00042818217205138176,
+            "shapValue": 0.04166420467110304,
+            "percentagePoints": 4.166420467110304,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "OUT_PKTS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.03730789297323491,
+            "percentagePoints": -3.7307892973234913,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "SERVER_TCP_FLAGS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.029221938586643702,
+            "percentagePoints": -2.9221938586643703,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "FLOW_DURATION_MILLISECONDS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.005460085835356108,
+            "percentagePoints": -0.5460085835356108,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "L7_PROTO",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.004049402828317831,
+            "percentagePoints": -0.40494028283178307,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "ICMP_TYPE",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": 0.00207261927877007,
+            "percentagePoints": 0.20726192787700698,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "RETRANSMITTED_OUT_PKTS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.0003632007840538853,
+            "percentagePoints": -0.03632007840538853,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "RETRANSMITTED_OUT_BYTES",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.00022060465708370733,
+            "percentagePoints": -0.02206046570837073,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "DST_TO_SRC_SECOND_BYTES",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": 1.0513209548795541e-07,
+            "percentagePoints": 1.0513209548795541e-05,
+            "direction": "toward_attack"
+          }
+        ],
+        "selectedFeatureCount": 15,
+        "note": "Contributions explain this model's attack probability relative to a baseline derived from training-path counts recorded in the forest. They are associations, not proof that a feature caused an attack. Confidence is an uncalibrated Random Forest probability."
+      }
+    },
+    {
+      "id": "test-15390",
+      "testRow": 15390,
+      "truth": "Benign",
+      "trueAttackType": "Benign",
+      "record": {
+        "PROTOCOL": 6.0,
+        "L7_PROTO": 0.0,
+        "IN_BYTES": 84.0,
+        "IN_PKTS": 2.0,
+        "OUT_BYTES": 44.0,
+        "OUT_PKTS": 1.0,
+        "TCP_FLAGS": 22.0,
+        "CLIENT_TCP_FLAGS": 6.0,
+        "SERVER_TCP_FLAGS": 18.0,
+        "FLOW_DURATION_MILLISECONDS": 4294951.0,
+        "DURATION_IN": 16.0,
+        "DURATION_OUT": 0.0,
+        "MIN_TTL": 64.0,
+        "MAX_TTL": 64.0,
+        "LONGEST_FLOW_PKT": 44.0,
+        "SHORTEST_FLOW_PKT": 40.0,
+        "MIN_IP_PKT_LEN": 40.0,
+        "MAX_IP_PKT_LEN": 44.0,
+        "SRC_TO_DST_SECOND_BYTES": 84.0,
+        "DST_TO_SRC_SECOND_BYTES": 44.0,
+        "RETRANSMITTED_IN_BYTES": 0.0,
+        "RETRANSMITTED_IN_PKTS": 0.0,
+        "RETRANSMITTED_OUT_BYTES": 0.0,
+        "RETRANSMITTED_OUT_PKTS": 0.0,
+        "SRC_TO_DST_AVG_THROUGHPUT": 32000.0,
+        "DST_TO_SRC_AVG_THROUGHPUT": 352000.0,
+        "NUM_PKTS_UP_TO_128_BYTES": 3.0,
+        "NUM_PKTS_128_TO_256_BYTES": 0.0,
+        "NUM_PKTS_256_TO_512_BYTES": 0.0,
+        "NUM_PKTS_512_TO_1024_BYTES": 0.0,
+        "NUM_PKTS_1024_TO_1514_BYTES": 0.0,
+        "TCP_WIN_MAX_IN": 1024.0,
+        "TCP_WIN_MAX_OUT": 5840.0,
+        "ICMP_TYPE": 0.0,
+        "ICMP_IPV4_TYPE": 0.0,
+        "DNS_QUERY_ID": 0.0,
+        "DNS_QUERY_TYPE": 0.0,
+        "DNS_TTL_ANSWER": 0.0,
+        "FTP_COMMAND_RET_CODE": 0.0
+      },
+      "explanation": {
+        "row": 1,
+        "label": 0,
+        "prediction": "Benign",
+        "attackProbability": 0.49200000000000005,
+        "confidence": 0.508,
+        "outsideObservedRange": [],
+        "explainedClass": "Attack",
+        "method": "SHAP TreeExplainer",
+        "outputSpace": "probability",
+        "baseValue": 0.6377055833333333,
+        "sumContributions": -0.14570558333333267,
+        "reconstructedProbability": 0.4920000000000006,
+        "additivityError": 5.551115123125783e-16,
+        "backgroundRows": null,
+        "baselineSource": "training-path counts recorded in the forest",
+        "contributions": [
+          {
+            "feature": "FLOW_DURATION_MILLISECONDS",
+            "value": 4294951.0,
+            "scaledValue": 0.9999965075392914,
+            "shapValue": 0.18502056606863332,
+            "percentagePoints": 18.50205660686333,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "L7_PROTO",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.09891173449481173,
+            "percentagePoints": -9.891173449481174,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "MAX_IP_PKT_LEN",
+            "value": 44.0,
+            "scaledValue": 0.0003114052160373686,
+            "shapValue": -0.07608404843919005,
+            "percentagePoints": -7.608404843919005,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "IN_BYTES",
+            "value": 84.0,
+            "scaledValue": 3.0925499698089804e-05,
+            "shapValue": -0.07608239494585332,
+            "percentagePoints": -7.608239494585332,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "TCP_WIN_MAX_IN",
+            "value": 1024.0,
+            "scaledValue": 0.015625238422217136,
+            "shapValue": -0.06408278760370427,
+            "percentagePoints": -6.408278760370427,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "OUT_BYTES",
+            "value": 44.0,
+            "scaledValue": 1.3784646848312807e-05,
+            "shapValue": -0.022036413530489022,
+            "percentagePoints": -2.2036413530489023,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "CLIENT_TCP_FLAGS",
+            "value": 6.0,
+            "scaledValue": 0.02702702702702703,
+            "shapValue": 0.01662726745636201,
+            "percentagePoints": 1.662726745636201,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "SERVER_TCP_FLAGS",
+            "value": 18.0,
+            "scaledValue": 0.08071748878923767,
+            "shapValue": 0.01475408935120442,
+            "percentagePoints": 1.475408935120442,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "DST_TO_SRC_AVG_THROUGHPUT",
+            "value": 352000.0,
+            "scaledValue": 8.238973863667992e-05,
+            "shapValue": -0.011402631991277461,
+            "percentagePoints": -1.140263199127746,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "DNS_QUERY_TYPE",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.010910069275473841,
+            "percentagePoints": -1.0910069275473842,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "OUT_PKTS",
+            "value": 1.0,
+            "scaledValue": 9.44911650760654e-05,
+            "shapValue": -0.002026390764761185,
+            "percentagePoints": -0.20263907647611848,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "ICMP_TYPE",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": 0.0014131007286880607,
+            "percentagePoints": 0.14131007286880606,
+            "direction": "toward_attack"
+          },
+          {
+            "feature": "RETRANSMITTED_OUT_PKTS",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.0013948996697753034,
+            "percentagePoints": -0.13948996697753033,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "RETRANSMITTED_OUT_BYTES",
+            "value": 0.0,
+            "scaledValue": 0.0,
+            "shapValue": -0.0005991322100639459,
+            "percentagePoints": -0.05991322100639459,
+            "direction": "toward_benign"
+          },
+          {
+            "feature": "DST_TO_SRC_SECOND_BYTES",
+            "value": 44.0,
+            "scaledValue": 1.099669768836296e-122,
+            "shapValue": 9.895987179660073e-06,
+            "percentagePoints": 0.0009895987179660073,
+            "direction": "toward_attack"
+          }
+        ],
+        "selectedFeatureCount": 15,
+        "note": "Contributions explain this model's attack probability relative to a baseline derived from training-path counts recorded in the forest. They are associations, not proof that a feature caused an attack. Confidence is an uncalibrated Random Forest probability."
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "node server.js --dev",
+    "start": "node server.js",
+    "build": "node MBGWO-IDS-Intrusion-Detection-for-IoT-Networks-main/frontend/node_modules/vite/bin/vite.js build MBGWO-IDS-Intrusion-Detection-for-IoT-Networks-main/frontend"
+  },
+  "private": true,
+  "name": "argus"
+}

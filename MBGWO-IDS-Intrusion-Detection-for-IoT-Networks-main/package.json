@@ -1,0 +1,10 @@
+{
+  "scripts": {
+    "build": "node frontend/node_modules/vite/bin/vite.js build frontend",
+    "start": "node server.js",
+    "dev": "node server.js --dev"
+  },
+  "version": "1.0.0",
+  "name": "argus-app",
+  "private": true
+}
